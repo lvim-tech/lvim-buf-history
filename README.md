@@ -30,10 +30,12 @@ forward again, or pick any point of the trail from a themed list.
 
 - Neovim >= 0.12
 - [lvim-utils](https://github.com/lvim-tech/lvim-utils) (config merge)
-- [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the trail list; back/forward work without it)
+- [lvim-ui](https://github.com/lvim-tech/lvim-ui) (optional — the trail list; back/forward work without it)
 - [lvim-icons](https://github.com/lvim-tech/lvim-icons) (optional — file icons in the list)
 
 ## Installation
+
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) reads the plugin's `pack.lua` and installs what it requires by itself; with `vim.pack` or any other manager, list those dependencies yourself.
 
 ### lvim-installer (recommended)
 
@@ -52,8 +54,8 @@ manager is needed.
 ```lua
 vim.pack.add({
     { src = "https://github.com/lvim-tech/lvim-utils" },
-    { src = "https://github.com/lvim-tech/lvim-ui" },
-    { src = "https://github.com/lvim-tech/lvim-icons" },
+    { src = "https://github.com/lvim-tech/lvim-ui" }, -- optional
+    { src = "https://github.com/lvim-tech/lvim-icons" }, -- optional
     { src = "https://github.com/lvim-tech/lvim-buf-history" },
 })
 require("lvim-buf-history").setup({})

@@ -77,7 +77,7 @@ function M.check()
     if ok_utils and type(utils.merge) == "function" then
         health.ok("lvim-utils found (merge)")
     else
-        health.warn("lvim-utils not found — setup() falls back to tbl_deep_extend")
+        health.error("lvim-utils not found — required (config merge); the plugin cannot load")
     end
 
     local ok_ui = pcall(require, "lvim-ui")
@@ -95,7 +95,7 @@ function M.check()
 
     local ok_bh, bh = pcall(require, "lvim-buf-history")
     if not ok_bh then
-        health.error("lvim-buf-history failed to load: " .. tostring(bh))
+        health.error("lvim-buf-history failed to load: " .. tostring(bh):match("^[^\n]*"))
         return
     end
 
