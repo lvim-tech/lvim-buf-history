@@ -3,10 +3,11 @@
 ---@module "lvim-buf-history.pack"
 
 return {
-    requires = {},
+    requires = {
+        "lvim-tech/lvim-utils",
+    },
     optional = {
         "lvim-tech/lvim-icons",
         "lvim-tech/lvim-ui",
-        "lvim-tech/lvim-utils",
     },
 }

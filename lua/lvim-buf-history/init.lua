@@ -17,7 +17,7 @@ local config = require("lvim-buf-history.config")
 local history = require("lvim-buf-history.history")
 local ui = require("lvim-buf-history.ui")
 
-local ok_utils, utils = pcall(require, "lvim-utils.utils")
+local utils = require("lvim-utils.utils")
 
 local api = vim.api
 
@@ -137,14 +137,7 @@ end
 ---@param opts? LvimBufHistoryConfig
 ---@return nil
 function M.setup(opts)
-    if ok_utils and utils.merge then
-        utils.merge(config, opts or {})
-    elseif opts then
-        local merged = vim.tbl_deep_extend("force", config, opts)
-        for k, v in pairs(merged) do
-            config[k] = v
-        end
-    end
+    utils.merge(config, opts or {})
     if registered then
         return
     end
